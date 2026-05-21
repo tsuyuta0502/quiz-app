@@ -1,0 +1,257 @@
+/* ===== リセット & ベース ===== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+  background: linear-gradient(135deg, #5b6ef5 0%, #9b59b6 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* ===== コンテナ & カード ===== */
+.container {
+  width: 100%;
+  max-width: 580px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 48px 40px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.25);
+}
+
+/* ===== スタート画面 ===== */
+.icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #2d2d2d;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: #888;
+  margin-bottom: 36px;
+}
+
+/* ===== ボタン ===== */
+.btn {
+  display: inline-block;
+  padding: 14px 48px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(91, 110, 245, 0.4);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #5b6ef5, #9b59b6);
+  color: #fff;
+}
+
+/* ===== プログレスバー ===== */
+.progress-area {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+#question-number {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #fff;
+  border-radius: 99px;
+  width: 0%;
+  transition: width 0.4s ease;
+}
+
+/* ===== 問題カード ===== */
+.question-text {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #2d2d2d;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+/* ===== 選択肢 ===== */
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.choice-btn {
+  width: 100%;
+  padding: 14px 18px;
+  background: #f7f7fb;
+  border: 2px solid #e4e4f0;
+  border-radius: 10px;
+  font-size: 0.975rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  color: #333;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.choice-btn:hover:not(:disabled) {
+  background: #eeebfd;
+  border-color: #9b59b6;
+  color: #6c3ca8;
+}
+
+.choice-btn.correct {
+  background: #eaf6ec;
+  border-color: #4caf50;
+  color: #2e7d32;
+  font-weight: 700;
+}
+
+.choice-btn.incorrect {
+  background: #fdecea;
+  border-color: #e53935;
+  color: #b71c1c;
+}
+
+.choice-btn:disabled {
+  cursor: default;
+}
+
+/* ===== フィードバック ===== */
+.feedback {
+  padding: 14px 18px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  border-left: 4px solid transparent;
+}
+
+.feedback.correct {
+  background: #eaf6ec;
+  border-left-color: #4caf50;
+}
+
+.feedback.incorrect {
+  background: #fdecea;
+  border-left-color: #e53935;
+}
+
+#feedback-text {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.feedback.correct  #feedback-text { color: #2e7d32; }
+.feedback.incorrect #feedback-text { color: #b71c1c; }
+
+#correct-answer-text {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* 「次の問題へ」ボタンは全幅 */
+#next-btn {
+  width: 100%;
+}
+
+/* ===== 結果画面 ===== */
+.result-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #2d2d2d;
+  margin-bottom: 20px;
+}
+
+.score-label {
+  font-size: 0.9rem;
+  color: #888;
+  margin-bottom: 10px;
+}
+
+.score-display {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #444;
+  margin-bottom: 8px;
+}
+
+.score-display span {
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: #5b6ef5;
+  display: inline-block;
+  margin: 0 4px;
+  line-height: 1;
+}
+
+.result-message {
+  font-size: 1.05rem;
+  color: #555;
+  margin-bottom: 32px;
+  margin-top: 12px;
+}
+
+/* ===== レスポンシブ ===== */
+@media (max-width: 480px) {
+  .card {
+    padding: 36px 24px;
+  }
+
+  .title {
+    font-size: 1.6rem;
+  }
+
+  .score-display span {
+    font-size: 2.8rem;
+  }
+}
